@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="brand_blue">#4F7CFF</color>
+    <color name="brand_blue_dark">#1A56DB</color>
+
+    <color name="bg_gray">#F5F7FB</color>
+
+    <color name="text_dark">#1F2937</color>
+    <color name="text_muted">#6B7280</color>
+
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+</resources>
