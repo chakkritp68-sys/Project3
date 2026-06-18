@@ -1,0 +1,53 @@
+<resources>
+    <string name="app_name">อย่าลืมของ</string>
+    <string name="greeting">สวัสดีครับ 👋</string>
+    <string name="ready_to_go">พร้อมไปหรือยัง?</string>
+    <string name="status_protecting">กำลังเฝ้าระวัง</string>
+    <string name="status_connected">เชื่อมต่อแล้ว</string>
+    <string name="status_not_connected">ยังไม่ได้เชื่อมต่อ</string>
+    <string name="status_not_set">ยังไม่ได้ตั้งค่า</string>
+    <string name="essentials">รายการเช็กลิสต์</string>
+    <string name="change_wifi">เปลี่ยน Wi-Fi บ้าน</string>
+    <string name="insights">ข้อมูลสถิติ</string>
+    <string name="statistics">สถิติการลืม</string>
+    <string name="total">รวมทั้งหมด</string>
+    <string name="top_forgotten">ของที่ลืมบ่อยที่สุด</string>
+    <string name="preferences">การตั้งค่า</string>
+    <string name="settings">ตั้งค่าแอป</string>
+    <string name="active_monitoring">ระบบเฝ้าระวัง</string>
+    <string name="run_background">ทำงานอยู่เบื้องหลัง</string>
+    <string name="data_history">ข้อมูลและประวัติ</string>
+    <string name="clear_stats">ล้างเฉพาะสถิติ</string>
+    <string name="factory_reset">รีเซ็ตแอปทั้งหมด</string>
+    <string name="about">เกี่ยวกับแอป</string>
+    <string name="nav_home">หน้าหลัก</string>
+    <string name="nav_list">เช็กลิสต์</string>
+    <string name="nav_stats">สถิติ</string>
+    <string name="nav_settings">ตั้งค่า</string>
+
+    <!-- Action & Dialog Strings Thai -->
+    <string name="save">บันทึก</string>
+    <string name="cancel">ยกเลิก</string>
+    <string name="delete">ลบ</string>
+    <string name="confirm">ยืนยัน</string>
+    <string name="wifi_saved_success">บันทึกสำเร็จ!</string>
+    <string name="wifi_not_found">ไม่พบชื่อ Wi-Fi (กรุณาเชื่อมต่อ Wi-Fi และเปิด GPS ก่อนครับ)</string>
+    <string name="set_location_title">ตั้งค่าสถานที่</string>
+    <string name="set_location_msg">ต้องการใช้ Wi-Fi \"%1$s\" เป็นจุดแจ้งเตือนใช่หรือไม่?</string>
+    <string name="add_item_title">➕ เพิ่มสิ่งของใหม่</string>
+    <string name="add_item_hint">ตัวอย่าง: ร่ม, หูฟัง, ยาประจำตัว</string>
+    <string name="add_item_msg">กรุณากรอกชื่อสิ่งของที่ต้องการตรวจเช็กก่อนออกจากบ้าน</string>
+    <string name="delete_item_title">ลบรายการ</string>
+    <string name="delete_item_msg">คุณต้องการลบ \"%1$s\" ออกจากรายการใช่หรือไม่?</string>
+
+    <!-- Stats Detail Strings Thai -->
+    <string name="total_forgotten_prefix">รวมลืมทั้งหมด: </string>
+    <string name="times_unit"> ครั้ง</string>
+    <string name="status_most_forgotten">ลืมบ่อยที่สุด</string>
+    <string name="status_sometimes_forgotten">ลืมบางครั้ง</string>
+    <string name="status_careful">ระมัดระวังดี</string>
+    <string name="no_history">ไม่มีประวัติการลืม</string>
+    <string name="app_language">ภาษาของแอป</string>
+    <string name="monitoring_enabled">เปิดระบบเฝ้าระวังแล้ว</string>
+    <string name="monitoring_disabled">ปิดระบบเฝ้าระวังแล้ว</string>
+</resources>

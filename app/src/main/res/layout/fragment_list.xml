@@ -1,87 +1,80 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F8FAFC"
-    android:padding="20dp">
+    android:background="#FFFFFF">
 
-    <LinearLayout
-        android:id="@+id/headerContainer"
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="220dp"
+        android:background="@drawable/home_gradient_bg" />
+
+    <com.google.android.material.appbar.AppBarLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:layout_marginTop="12dp">
+        android:background="@android:color/transparent"
+        app:elevation="0dp">
 
-        <RelativeLayout
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="เช็กลิสต์ (บ้าน)"
-                android:textSize="26sp"
-                android:textStyle="bold"
-                android:textColor="#0F172A"/>
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_alignParentEnd="true"
-                android:text="⋮"
-                android:textSize="24sp"
-                android:textColor="#334155"/>
-        </RelativeLayout>
-
-        <TextView
-            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="จัดการสิ่งของที่ต้องตรวจสอบก่อนออกจากสถานที่นี้"
-            android:textSize="13sp"
-            android:textColor="#64748B"
-            android:layout_marginTop="2dp"
-            android:layout_marginBottom="20dp"/>
-    </LinearLayout>
+            android:orientation="vertical"
+            android:padding="28dp">
 
-    <androidx.cardview.widget.CardView
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/nav_list"
+                android:textColor="#FFFFFF"
+                android:alpha="0.8"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.2" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/essentials"
+                android:textColor="#FFFFFF"
+                android:textSize="34sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_below="@id/headerContainer"
-        android:layout_above="@id/btnListAddMore"
-        android:layout_marginBottom="16dp"
-        app:cardCornerRadius="16dp"
-        app:cardElevation="0dp"
-        app:cardBackgroundColor="@color/white">
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
-        <ScrollView
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:fillViewport="true">
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
 
             <LinearLayout
                 android:id="@+id/listChecklistContainer"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="12dp" />
-        </ScrollView>
-    </androidx.cardview.widget.CardView>
+                android:orientation="vertical" />
 
-    <com.google.android.material.button.MaterialButton
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="100dp" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
         android:id="@+id/btnListAddMore"
         android:layout_width="wrap_content"
-        android:layout_height="48dp"
-        android:layout_alignParentBottom="true"
-        android:layout_centerHorizontal="true"
-        android:layout_marginBottom="12dp"
-        android:text="＋ เพิ่มรายการ"
-        android:textSize="14sp"
-        android:textStyle="bold"
-        android:textColor="#2563EB"
-        app:backgroundTint="#EFF6FF"
-        app:strokeColor="#DBEAFE"
-        app:strokeWidth="1dp"
-        app:cornerRadius="24dp"
-        android:paddingStart="24dp"
-        android:paddingEnd="24dp"/>
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="32dp"
+        android:text="Add New Item"
+        android:textColor="#FFFFFF"
+        app:backgroundTint="#6366F1"
+        app:icon="@android:drawable/ic_input_add"
+        app:iconTint="#FFFFFF" />
 
-</RelativeLayout>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

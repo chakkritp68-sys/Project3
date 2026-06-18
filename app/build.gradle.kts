@@ -4,11 +4,7 @@ plugins {
 
 android {
     namespace = "com.example.project1"
-    compileSdk {
-        version = release(36) {
-            minorApiLevel = 1
-        }
-    }
+    compileSdk = 36 // แก้ไขตรงนี้ให้เป็นตัวเลขโดยตรง
 
     defaultConfig {
         applicationId = "com.example.project1"

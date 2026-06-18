@@ -2,19 +2,13 @@ package com.example.project1;
 
 import android.app.AlertDialog;
 import android.content.Context;
-import android.content.DialogInterface;
 import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Button;
-import android.widget.CheckBox;
-import android.widget.CompoundButton;
-import android.widget.EditText;
-import android.widget.LinearLayout;
-import android.widget.Toast;
+import android.widget.*;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
@@ -37,67 +31,78 @@ public class ListFragment extends Fragment {
         listChecklistContainer = view.findViewById(R.id.listChecklistContainer);
         btnListAddMore = view.findViewById(R.id.btnListAddMore);
 
-        sharedPreferences = getActivity().getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE);
+        sharedPreferences = requireActivity().getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE);
 
         loadListFromDevice();
 
-        btnListAddMore.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                final EditText inputField = new EditText(getContext());
-                inputField.setHint("ตัวอย่าง: ร่ม, หูฟัง, ยาประจำตัว");
-
-                new AlertDialog.Builder(getContext())
-                        .setTitle("➕ เพิ่มสิ่งของใหม่")
-                        .setMessage("กรุณากรอกชื่อสิ่งของที่ต้องการตรวจเช็กก่อนออกจากบ้าน")
-                        .setView(inputField)
-                        .setPositiveButton("บันทึก", new DialogInterface.OnClickListener() {
-                            @Override
-                            public void onClick(DialogInterface dialog, int which) {
-                                String itemText = inputField.getText().toString().trim();
-                                if (!itemText.isEmpty()) {
-                                    addChecklistItem(itemText);
-                                    saveListToDevice();
-                                    Toast.makeText(getContext(), "เพิ่มสำเร็จ: " + itemText, Toast.LENGTH_SHORT).show();
-                                } else {
-                                    Toast.makeText(getContext(), "กรุณากรอกชื่อสิ่งของก่อนครับ", Toast.LENGTH_SHORT).show();
-                                }
-                            }
-                        })
-                        .setNegativeButton("ยกเลิก", null)
-                        .show();
-            }
-        });
+        btnListAddMore.setOnClickListener(v -> showAddDialog());
 
         return view;
     }
 
-    private void addChecklistItem(String text) {
-        final CheckBox newBox = new CheckBox(getContext());
-        newBox.setText(text);
-        newBox.setTextSize(16);
-        newBox.setTextColor(Color.parseColor("#1E293B"));
-        newBox.setPadding(10, 20, 10, 20);
+    private void showAddDialog() {
+        final EditText inputField = new EditText(requireContext());
+        inputField.setHint(getString(R.string.add_item_hint));
 
-        // 🌟 ลูกเล่นเพิ่มเติม: เมื่อผู้ใช้กดติ๊กถูก ช่องจะเปลี่ยนเป็นไฮไลต์สีจางๆ ทันทีตามมิติของแบบดีไซน์
-        newBox.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
-            @Override
-            public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
-                if (isChecked) {
-                    newBox.setBackgroundColor(Color.parseColor("#F1F5F9")); // เปลี่ยนพื้นหลังเมื่อเลือก
-                } else {
-                    newBox.setBackgroundColor(Color.TRANSPARENT); // คืนค่าสีใสเมื่อยกเลิก
-                }
-            }
+        new AlertDialog.Builder(requireContext())
+                .setTitle(getString(R.string.add_item_title))
+                .setMessage(getString(R.string.add_item_msg))
+                .setView(inputField)
+                .setPositiveButton(getString(R.string.save), (dialog, which) -> {
+                    String itemText = inputField.getText().toString().trim();
+                    if (!itemText.isEmpty()) {
+                        addChecklistItem(itemText);
+                        saveListToDevice();
+                    }
+                })
+                .setNegativeButton(getString(R.string.cancel), null)
+                .show();
+    }
+
+    private void addChecklistItem(String text) {
+        com.google.android.material.card.MaterialCardView card = new com.google.android.material.card.MaterialCardView(requireContext());
+        LinearLayout.LayoutParams cardParams = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, 
+                LinearLayout.LayoutParams.WRAP_CONTENT);
+        cardParams.setMargins(0, 0, 0, 20);
+        card.setLayoutParams(cardParams);
+        card.setRadius(32f);
+        card.setCardElevation(4f);
+        card.setStrokeWidth(0);
+        card.setCardBackgroundColor(Color.WHITE);
+
+        final CheckBox newBox = new CheckBox(requireContext());
+        newBox.setText(text);
+        newBox.setTextSize(17);
+        newBox.setTypeface(null, android.graphics.Typeface.BOLD);
+        newBox.setTextColor(Color.parseColor("#1E293B"));
+        newBox.setPadding(32, 40, 32, 40);
+        newBox.setButtonTintList(android.content.res.ColorStateList.valueOf(Color.parseColor("#6366F1")));
+
+        newBox.setOnCheckedChangeListener((buttonView, isChecked) -> {
+            card.setAlpha(isChecked ? 0.5f : 1.0f);
         });
 
-        listChecklistContainer.addView(newBox);
+        newBox.setOnLongClickListener(v -> {
+            new AlertDialog.Builder(requireContext())
+                    .setTitle(getString(R.string.delete_item_title))
+                    .setMessage(getString(R.string.delete_item_msg, text))
+                    .setPositiveButton(getString(R.string.delete), (dialog, which) -> {
+                        listChecklistContainer.removeView(card);
+                        saveListToDevice();
+                    })
+                    .setNegativeButton(getString(R.string.cancel), null)
+                    .show();
+            return true;
+        });
+
+        card.addView(newBox);
+        listChecklistContainer.addView(card);
     }
 
     private void saveListToDevice() {
         Set<String> itemSet = new HashSet<>();
-        int childCount = listChecklistContainer.getChildCount();
-        for (int i = 0; i < childCount; i++) {
+        for (int i = 0; i < listChecklistContainer.getChildCount(); i++) {
             View child = listChecklistContainer.getChildAt(i);
             if (child instanceof CheckBox) {
                 itemSet.add(((CheckBox) child).getText().toString());
@@ -113,7 +118,6 @@ public class ListFragment extends Fragment {
                 addChecklistItem(item);
             }
         } else {
-            // ค่าเริ่มต้นตรงตามแบบ Prototype เป๊ะๆ
             addChecklistItem("กุญแจ");
             addChecklistItem("กระเป๋า");
             addChecklistItem("งานส่ง");

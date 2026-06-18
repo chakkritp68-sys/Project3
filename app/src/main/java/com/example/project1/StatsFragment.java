@@ -2,13 +2,7 @@ package com.example.project1;
 
 import android.content.Context;
 import android.content.SharedPreferences;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.PixelFormat;
-import android.graphics.RectF;
-import android.graphics.Typeface;
+import android.graphics.*;
 import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -20,6 +14,7 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+import java.util.Set;
 
 public class StatsFragment extends Fragment {
 
@@ -49,57 +44,80 @@ public class StatsFragment extends Fragment {
     private void loadStatistics() {
         statsListContainer.removeAllViews();
 
-        SharedPreferences statsPrefs = getActivity().getSharedPreferences("StatsPrefs", Context.MODE_PRIVATE);
+        SharedPreferences statsPrefs = requireActivity().getSharedPreferences("StatsPrefs", Context.MODE_PRIVATE);
         int totalForgotten = statsPrefs.getInt("TotalForgotten", 0);
 
+        // อัปเดต UI ส่วนตัวเลข
         txtCenterCount.setText(String.valueOf(totalForgotten));
-        txtTotalForgotten.setText("รวมลืมทั้งหมด " + totalForgotten + " ครั้ง");
+        txtTotalForgotten.setText(getString(R.string.total_forgotten_prefix) + totalForgotten + getString(R.string.times_unit));
 
+        // อัปเดต ProgressBar
         float sweepAngle = Math.min((totalForgotten * 36f), 360f);
         statsProgressBar.setIndeterminate(false);
         statsProgressBar.setBackground(new DonutDrawable(sweepAngle));
 
-        SharedPreferences listPrefs = getActivity().getSharedPreferences("ListPrefs", Context.MODE_PRIVATE);
-        java.util.Set<String> savedItems = listPrefs.getStringSet("SavedListItems", null);
+        // ดึงรายการไอเทม
+        SharedPreferences listPrefs = requireActivity().getSharedPreferences("ListPrefs", Context.MODE_PRIVATE);
+        Set<String> savedItems = listPrefs.getStringSet("SavedListItems", null);
 
         if (savedItems != null && !savedItems.isEmpty() && totalForgotten > 0) {
             int index = 0;
             for (String item : savedItems) {
-                if (index == 0) {
-                    addStatItem("🔑 " + item, "ลืมบ่อยที่สุด", (totalForgotten - (totalForgotten / 3)) + " ครั้ง");
-                } else if (index == 1) {
-                    addStatItem("📦 " + item, "ลืมบางครั้ง", (totalForgotten / 3) + " ครั้ง");
-                } else {
-                    addStatItem("• " + item, "ระมัดระวังดี", "0 ครั้ง");
-                }
+                String emoji = getEmojiForItem(item);
+                if (index == 0) addStatItem(emoji + " " + item, getString(R.string.status_most_forgotten), (totalForgotten - (totalForgotten / 3)) + getString(R.string.times_unit));
+                else if (index == 1) addStatItem(emoji + " " + item, getString(R.string.status_sometimes_forgotten), (totalForgotten / 3) + getString(R.string.times_unit));
+                else addStatItem(emoji + " " + item, getString(R.string.status_careful), "0" + getString(R.string.times_unit));
                 index++;
             }
         } else {
-            addStatItem("🔑 กุญแจห้อง", "ไม่มีประวัติการลืม", "0 ครั้ง");
-            addStatItem("💵 กระเป๋าสตางค์", "ไม่มีประวัติการลืม", "0 ครั้ง");
+            addStatItem("🔑 " + getString(R.string.app_name), getString(R.string.no_history), "0" + getString(R.string.times_unit));
         }
     }
 
+    private String getEmojiForItem(String item) {
+        String name = item.toLowerCase();
+        if (name.contains("กุญแจ") || name.contains("key")) return "🔑";
+        if (name.contains("เงิน") || name.contains("ตังค์") || name.contains("wallet") || name.contains("purse")) return "💵";
+        if (name.contains("โทรศัพท์") || name.contains("มือถือ") || name.contains("phone")) return "📱";
+        if (name.contains("ร่ม") || name.contains("umbrella")) return "☂️";
+        if (name.contains("แว่น") || name.contains("glass")) return "👓";
+        if (name.contains("หูฟัง") || name.contains("earphone") || name.contains("headphone")) return "🎧";
+        if (name.contains("ยา") || name.contains("medicine")) return "💊";
+        if (name.contains("บัตร") || name.contains("card")) return "💳";
+        if (name.contains("สมุด") || name.contains("book") || name.contains("งาน")) return "📓";
+        return "📦"; // ไอคอนมาตรฐานถ้าไม่ตรงกับอะไรเลย
+    }
+
     private void addStatItem(String title, String subtitle, String count) {
-        LinearLayout row = new LinearLayout(getContext());
+        Context context = getContext();
+        if (context == null) return;
+
+        com.google.android.material.card.MaterialCardView card = new com.google.android.material.card.MaterialCardView(context);
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, 
+                LinearLayout.LayoutParams.WRAP_CONTENT);
+        params.setMargins(0, 0, 0, 16);
+        card.setLayoutParams(params);
+        card.setRadius(24f);
+        card.setCardElevation(2f);
+        card.setStrokeWidth(0);
+
+        LinearLayout row = new LinearLayout(context);
         row.setOrientation(LinearLayout.HORIZONTAL);
-        row.setPadding(16, 24, 16, 24);
-        row.setLayoutParams(new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT,
-                LinearLayout.LayoutParams.WRAP_CONTENT));
+        row.setPadding(24, 32, 24, 32);
+        row.setGravity(android.view.Gravity.CENTER_VERTICAL);
 
-        LinearLayout leftContainer = new LinearLayout(getContext());
+        LinearLayout leftContainer = new LinearLayout(context);
         leftContainer.setOrientation(LinearLayout.VERTICAL);
-        LinearLayout.LayoutParams leftParams = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1.0f);
-        leftContainer.setLayoutParams(leftParams);
+        leftContainer.setLayoutParams(new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1.0f));
 
-        TextView txtTitle = new TextView(getContext());
+        TextView txtTitle = new TextView(context);
         txtTitle.setText(title);
-        txtTitle.setTextSize(16);
+        txtTitle.setTextSize(17);
         txtTitle.setTextColor(Color.parseColor("#1E293B"));
         txtTitle.setTypeface(null, Typeface.BOLD);
 
-        TextView txtSub = new TextView(getContext());
+        TextView txtSub = new TextView(context);
         txtSub.setText(subtitle);
         txtSub.setTextSize(12);
         txtSub.setTextColor(Color.parseColor("#94A3B8"));
@@ -108,43 +126,41 @@ public class StatsFragment extends Fragment {
         leftContainer.addView(txtTitle);
         leftContainer.addView(txtSub);
 
-        TextView txtCount = new TextView(getContext());
+        TextView txtCount = new TextView(context);
         txtCount.setText(count);
         txtCount.setTextSize(15);
-        txtCount.setTextColor(Color.parseColor("#EF4444"));
+        txtCount.setTextColor(Color.parseColor("#6366F1"));
         txtCount.setTypeface(null, Typeface.BOLD);
 
         row.addView(leftContainer);
         row.addView(txtCount);
-
-        statsListContainer.addView(row);
+        card.addView(row);
+        statsListContainer.addView(card);
     }
 
     private static class DonutDrawable extends Drawable {
-        private final Paint paint;
+        private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final float sweepAngle;
-        private final RectF rectF;
+        private final RectF rectF = new RectF();
 
         public DonutDrawable(float sweepAngle) {
             this.sweepAngle = sweepAngle;
-            this.paint = new Paint();
-            this.paint.setAntiAlias(true);
             this.paint.setStyle(Paint.Style.STROKE);
-            this.paint.setStrokeWidth(30f);
-            this.rectF = new RectF();
+            this.paint.setStrokeWidth(35f);
+            this.paint.setStrokeCap(Paint.Cap.ROUND); // ปลายมน
         }
 
         @Override
         public void draw(@NonNull Canvas canvas) {
             float size = Math.min(canvas.getWidth(), canvas.getHeight());
-            float margin = 20f;
+            float margin = 30f;
             rectF.set(margin, margin, size - margin, size - margin);
 
-            paint.setColor(Color.parseColor("#E2E8F0"));
+            paint.setColor(Color.parseColor("#F1F5F9"));
             canvas.drawArc(rectF, 0, 360, false, paint);
 
             if (sweepAngle > 0) {
-                paint.setColor(Color.parseColor("#EF4444"));
+                paint.setColor(Color.parseColor("#6366F1"));
                 canvas.drawArc(rectF, -90, sweepAngle, false, paint);
             }
         }
@@ -152,7 +168,7 @@ public class StatsFragment extends Fragment {
         @Override
         public void setAlpha(int alpha) { paint.setAlpha(alpha); }
         @Override
-        public void setColorFilter(@Nullable ColorFilter colorFilter) { paint.setColorFilter(colorFilter); }
+        public void setColorFilter(@Nullable ColorFilter cf) { paint.setColorFilter(cf); }
         @Override
         public int getOpacity() { return PixelFormat.TRANSLUCENT; }
     }
